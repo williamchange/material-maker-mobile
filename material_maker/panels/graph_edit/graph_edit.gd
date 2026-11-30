@@ -2071,24 +2071,6 @@ func _on_button_reroll_pressed() -> void:
 func _on_button_reroll_mouse_entered() -> void:
 	mm_globals.set_tip_text("#LMB: Reroll all nodes, Shift+#LMB: Reroll selected nodes")
 
-func do_cut_drag() -> void:
-	var conns : Array[Dictionary]
-	for p in len(drag_cut_line) - 1:
-		var rect : Rect2
-		rect.position = drag_cut_line[p]
-		rect.end = drag_cut_line[p + 1]
-		conns = get_connections_intersecting_with_rect(rect.abs())
-		if conns.size():
-			connections_to_cut.append_array(conns)
-	if connections_to_cut.size():
-		on_cut_connections(connections_to_cut)
-		connections_to_cut.clear()
-	Input.set_custom_mouse_cursor(null)
-	drag_cut_line.clear()
-	conns.clear()
-	queue_redraw()
-	cut_drag_finished.emit()
-
 func align_start() -> void:
 	var nodes : Array = get_selected_nodes()
 	var min_offset : float = INF
