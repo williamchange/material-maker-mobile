@@ -75,11 +75,11 @@ const DEFAULT_CONFIG : Dictionary = {
 	custom_theme_contrast = 0.8,
 	ui_3d_preview_generated_mesh = true,
 	nearest_filter_reference = false,
+	sub_node_items = [],
 	keep_screen_on = true,
 	touch_node_actions = false,
 	touch_optimization = false,
 	touch_full_screen = false,
-	sub_node_items = [],
 }
 
 const ANDROID_CONFIG : Dictionary[String, Variant] = {
@@ -271,6 +271,9 @@ func ui_scale_factor() -> float:
 	if get_tree().root.gui_embed_subwindows:
 		return 1.0
 	return get_tree().root.content_scale_factor
+
+func is_custom_theme() -> bool:
+	return config.get_value("window", "theme") == "custom"
 
 func get_ui_scale() -> float:
 	var ui_scale = mm_globals.get_config("ui_scale")

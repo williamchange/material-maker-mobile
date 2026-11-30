@@ -2138,3 +2138,21 @@ func straighten_connections() -> void:
 				var to_pos_y = to_node.get_input_port_position(conn.to_port).y + to_node.position_offset.y
 				var y_diff = to_pos_y - from_pos_y
 				to_node.position_offset.y -= y_diff
+
+func do_cut_drag() -> void:
+	var conns : Array[Dictionary]
+	for p in len(drag_cut_line) - 1:
+		var rect : Rect2
+		rect.position = drag_cut_line[p]
+		rect.end = drag_cut_line[p + 1]
+		conns = get_connections_intersecting_with_rect(rect.abs())
+		if conns.size():
+			connections_to_cut.append_array(conns)
+	if connections_to_cut.size():
+		on_cut_connections(connections_to_cut)
+		connections_to_cut.clear()
+	Input.set_custom_mouse_cursor(null)
+	drag_cut_line.clear()
+	conns.clear()
+	queue_redraw()
+	cut_drag_finished.emit()
