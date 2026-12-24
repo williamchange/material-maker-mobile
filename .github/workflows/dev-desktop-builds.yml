@@ -40,8 +40,8 @@ on:
 
 env:
   GODOT_VERSION: 4.8
-  GODOT_SUB: rc1
-  GODOT_DOWNLOAD_DIR: https://github.com/godotengine/godot-builds/releases/download/4.8-rc1
+  GODOT_SUB: stable
+  GODOT_DOWNLOAD_DIR: https://github.com/godotengine/godot-builds/releases/download/4.8-stable
   EXPORT_NAME: material_maker
   MM_RELEASE: 1_8
   EXPORT_TARGET_SUFFIX: "${{ github.event.inputs.steam == 'true' && ' Steam' || '' }}"
@@ -49,7 +49,7 @@ env:
 
 jobs:
   export_windows_linux:
-    name: Export Windows and Linux 🗔
+    name: Export Windows and Linux 🪟🐧
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -71,7 +71,7 @@ jobs:
         uses: ammaraskar/sphinx-action@master
         with:
           docs-folder: "material_maker/doc"
-      - name: Windows Build 🗔
+      - name: Windows Build 🪟
         run: |
           ./Godot_v${GODOT_VERSION}-${GODOT_SUB}_linux.x86_64 --headless -v --export-release "Windows${EXPORT_TARGET_SUFFIX}" ./build/${EXPORT_NAME}_${MM_RELEASE}_windows/$EXPORT_NAME.exe
       - name: Linux Build 🐧

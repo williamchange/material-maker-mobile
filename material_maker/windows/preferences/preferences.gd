@@ -85,3 +85,4 @@ func _on_ready() -> void:
 				ConnectFlags.CONNECT_DEFERRED)
 
 	mm_touch.set_mobile_control_height(%Buttons)
+	%GuiPreferGloablMenu.visible = OS.get_name() == "macOS"
