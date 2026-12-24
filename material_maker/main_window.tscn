@@ -151,9 +151,10 @@ size_flags_vertical = 3
 [node name="TopBar" type="HBoxContainer" parent="MainContainer/VBoxContainer" unique_id=1671198557]
 layout_mode = 2
 
-[node name="Menu" type="HBoxContainer" parent="MainContainer/VBoxContainer/TopBar" unique_id=1359206080]
+[node name="Menu" type="MenuBar" parent="MainContainer/VBoxContainer/TopBar" unique_id=1501729077]
 layout_mode = 2
 size_flags_horizontal = 3
+flat = true
 
 [node name="Layout" type="HBoxContainer" parent="MainContainer/VBoxContainer" unique_id=1034731775]
 unique_name_in_owner = true
@@ -192,6 +193,8 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4

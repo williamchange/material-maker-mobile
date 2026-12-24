@@ -1,8 +1,6 @@
 extends Node
 
 
-@onready var menu_manager = $MenuManager
-
 var main_window : MainWindow
 
 @warning_ignore("unused_signal")
@@ -80,6 +78,7 @@ const DEFAULT_CONFIG : Dictionary = {
 	touch_node_actions = false,
 	touch_optimization = false,
 	touch_full_screen = false,
+	ui_prefer_global_menu = true,
 }
 
 const ANDROID_CONFIG : Dictionary[String, Variant] = {
