@@ -1,8 +1,6 @@
 extends Node
 
 
-@onready var menu_manager = $MenuManager
-
 var main_window : MainWindow
 
 @warning_ignore("unused_signal")

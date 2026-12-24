@@ -282,7 +282,7 @@ func do_update_menus() -> void:
 	if menu_bar == null:
 		var has_global_menu : bool = DisplayServer.has_feature(DisplayServer.FEATURE_GLOBAL_MENU)
 		var prefer_global : bool = mm_globals.get_config("ui_prefer_global_menu")
-		menu_bar = MMMenuManager.MenuBarGodot.new($VBoxContainer/TopBar/Menu,
+		menu_bar = MMMenuManager.MenuBarGodot.new($MainContainer/VBoxContainer/TopBar/Menu,
 			has_global_menu and prefer_global)
 	MMMenuManager.create_menus(MENU, self, menu_bar)
 	menu_update_requested = false
@@ -1634,10 +1634,10 @@ func android_setup_margins() -> void:
 func android_setup_status_bar() -> void:
 	# move status bar items to menu bar
 	var status_bar_hbox : HBoxContainer =  $MainContainer/VBoxContainer/StatusBar/HBox
-	var menu_bar_hbox : HBoxContainer = $MainContainer/VBoxContainer/TopBar/Menu
+	var menu_bar_hbox : HBoxContainer = $MainContainer/VBoxContainer/TopBar
 
 	status_bar_hbox.owner = null
-	status_bar_hbox.reparent(menu_bar_hbox.get_parent())
+	status_bar_hbox.reparent(menu_bar_hbox)
 	status_bar_hbox.owner = self
 
 	var status_spacer : Control = Control.new()
