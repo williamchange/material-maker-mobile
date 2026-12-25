@@ -6,7 +6,6 @@ var main_window : MainWindow
 @warning_ignore("unused_signal")
 signal preferences_updated
 
-
 var config : ConfigFile = ConfigFile.new()
 const DEFAULT_CONFIG : Dictionary = {
 	locale = "",

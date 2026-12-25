@@ -86,3 +86,14 @@ func _on_ready() -> void:
 
 	mm_touch.set_mobile_control_height(%Buttons)
 	%GuiPreferGloablMenu.visible = OS.get_name() == "macOS"
+
+	%GuiSingleWindowMode.visible = OS.get_name() != "Android"
+	%GuiUseNativeFileDialogs.visible = OS.get_name() != "Android"
+	%IdleFPSLimit.visible = OS.get_name() != "Android"
+	%TouchFullScreen.visible = OS.get_name() == "Android"
+
+	if OS.get_name() == "Android":
+		config_changed.connect(mm_touch.make_dialog_fullscreen.bind(self),
+				ConnectFlags.CONNECT_DEFERRED)
+
+	mm_touch.set_mobile_control_height(%Buttons)

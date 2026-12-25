@@ -135,9 +135,6 @@ func _enter_tree():
 		android_setup_artwork_details_size()
 		$SplashScreen.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	else:
-		var current_screen_index = window.current_screen
-		@warning_ignore("integer_division")
-		window.position = (DisplayServer.screen_get_size(current_screen_index)-Vector2i(ui_scale*size))/2 + DisplayServer.screen_get_position(current_screen_index)
 		window.size = ui_scale*size
 		window.move_to_center()
 

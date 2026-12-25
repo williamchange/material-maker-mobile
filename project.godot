@@ -66,6 +66,7 @@ window/subwindows/embed_subwindows=false
 window/per_pixel_transparency/allowed=true
 window/per_pixel_transparency/allowed.android=false
 window/handheld/orientation.Android="sensor_landscape"
+window/per_pixel_transparency/allowed.android=false
 
 [editor]
 
