@@ -78,10 +78,6 @@ const DEFAULT_CONFIG : Dictionary = {
 	touch_optimization = false,
 	touch_full_screen = false,
 	ui_prefer_global_menu = true,
-	keep_screen_on = true,
-	touch_node_actions = false,
-	touch_optimization = false,
-	touch_full_screen = false,
 }
 
 const ANDROID_CONFIG : Dictionary[String, Variant] = {
